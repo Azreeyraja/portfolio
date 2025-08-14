@@ -451,6 +451,215 @@
       box-shadow: 0 10px 30px rgba(56,189,248,.18), 0 0 0 1px rgba(0,0,0,.02) inset;
     }
   }
+  /* —— FULL LIGHT-MODE TUNE ————————————————————— */
+body.light-mode{
+  /* base palette */
+  --bg:#f7fafc;            /* page */
+  --panel:#ffffff;         /* cards */
+  --panel-2:#f3f6fb;       /* deep */
+  --text:#0b1220;          /* main text */
+  --muted:#475569;         /* secondary text */
+  --border:#e6eaf1;
+  --ring: rgba(2,132,199,.18);
+  --brand:#0ea5e9;         /* sky 500 */
+  --brand-2:#06b6d4;       /* cyan 500 */
+  --accent:#6366f1;        /* indigo 500 */
+  --shadow: 0 10px 26px rgba(15,23,42,.08);
+
+  /* background becomes very light with gentle tints */
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(14,165,233,.10), transparent 60%),
+    radial-gradient(900px 600px at 115% -18%, rgba(99,102,241,.10), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 70%, #f6f9ff 100%);
+}
+
+/* grain lighter so it doesn’t dirty white */
+body.light-mode:before{ opacity:.025; mix-blend-mode:multiply; }
+
+/* glow overlay: keep but faint */
+body.light-mode::after{
+  background:
+    radial-gradient(700px 420px at 20% 10%, rgba(14,165,233,.12), transparent 60%),
+    radial-gradient(800px 520px at 85% 85%, rgba(99,102,241,.12), transparent 65%);
+  mix-blend-mode:multiply;
+  opacity:.65;
+}
+
+/* Topbar becomes light glass */
+body.light-mode header.topbar{
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  border-bottom-color: var(--border);
+}
+body.light-mode nav a{ color:#334155; }
+body.light-mode nav a:hover{
+  color:#0b1220;
+  background: color-mix(in srgb, #dbeafe 55%, transparent);
+  box-shadow: inset 0 0 0 1px #dbeafe;
+}
+
+/* Titles & gradient text: use darker spectrum + remove heavy glows */
+body.light-mode .title{ text-shadow: none; }
+body.light-mode .title .grad{
+  background: linear-gradient(90deg, #0284c7, #6366f1, #0891b2);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+body.light-mode .subtitle{ color: var(--muted); }
+body.light-mode h1, body.light-mode h2, body.light-mode h3,
+body.light-mode h4, body.light-mode h5, body.light-mode h6{ color: var(--text); }
+
+/* Tags / Pills */
+body.light-mode .tag, body.light-mode .pill{
+  color: var(--text);
+  background: #eef2ff;          /* soft indigo */
+  border-color: #e5e7eb;
+}
+
+/* Cards */
+body.light-mode .card{
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, transparent), var(--panel));
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+body.light-mode .card:hover{
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  box-shadow: 0 18px 50px rgba(15,23,42,.10), 0 0 24px rgba(14,165,233,.18);
+}
+
+/* Card glow hotspot more subtle on light */
+body.light-mode .card::after{
+  background: radial-gradient(140px 90px at var(--mx,80%) var(--my,0%), rgba(14,165,233,.18), transparent 60%);
+}
+
+/* Buttons */
+body.light-mode .btn.primary{
+  color:#05263a;
+  background: linear-gradient(135deg, #38bdf8, #22d3ee);
+  box-shadow: 0 10px 22px rgba(14,165,233,.25);
+}
+body.light-mode .btn.ghost{
+  color: var(--text);
+  background: #ffffffaa;
+  border:1px solid var(--border);
+}
+body.light-mode .btn.ghost:hover{
+  background:#ffffff;
+  box-shadow: 0 0 18px rgba(99,102,241,.18), inset 0 0 0 1px rgba(99,102,241,.35);
+}
+
+/* Hero eyebrow chip */
+body.light-mode .eyebrow{
+  color:#334155;
+  border-color:#e5e7eb;
+  background:#ffffffb3;
+}
+
+/* Meter bars */
+body.light-mode .meter{ background:#e9eef7; border-color:#e6eaf1; }
+body.light-mode .meter > i{
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  box-shadow: inset 0 0 8px rgba(0,0,0,.08);
+}
+
+/* Project preview borders */
+body.light-mode .project .preview{ border-color:#e5e7eb; }
+body.light-mode .project:hover .preview img{
+  box-shadow: 0 0 22px rgba(14,165,233,.18), 0 0 18px rgba(99,102,241,.14);
+}
+
+/* —— NEON & PARTICLES IN LIGHT MODE — keep, but tone down — */
+body.light-mode .neon-streak{
+  opacity:.25;
+  filter: drop-shadow(0 0 4px rgba(14,165,233,.35));
+  background: linear-gradient(180deg, rgba(6,182,212,0) 0%, rgba(6,182,212,.55) 50%, rgba(6,182,212,0) 100%);
+  z-index: 0;   /* push behind content */
+}
+body.light-mode .particle{
+  background: rgba(99,102,241,.55);
+  box-shadow: 0 0 8px rgba(99,102,241,.55), 0 0 16px rgba(14,165,233,.25);
+  opacity:.7;
+  z-index: 0;
+}
+
+/* —— “Neon Blue” About card re-skin for light — */
+body.light-mode #about .neon-blue{
+  background: linear-gradient(180deg,
+              rgba(14,165,233,.08),
+              rgba(6,182,212,.06),
+              rgba(2,132,199,.04));
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  box-shadow: 0 12px 36px rgba(14,165,233,.18), 0 0 0 1px rgba(0,0,0,.02) inset;
+}
+body.light-mode #about .neon-blue::before{
+  background: linear-gradient(120deg,
+              rgba(14,165,233,.45),
+              rgba(99,102,241,.30),
+              rgba(6,182,212,.45));
+  filter: blur(.2px);
+}
+body.light-mode #about .neon-blue::after{
+  background:
+    radial-gradient(520px 260px at 15% 10%, rgba(14,165,233,.14), transparent 60%),
+    radial-gradient(480px 240px at 85% 90%, rgba(6,182,212,.12), transparent 65%);
+  mix-blend-mode:multiply;
+  opacity:.85;
+}
+
+/* —— Hero stats card — */
+body.light-mode .hero-card.hero-stats{
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.6));
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
+  box-shadow: var(--shadow), 0 0 22px rgba(14,165,233,.12);
+}
+body.light-mode .hero-card.hero-stats .stat{
+  background: color-mix(in srgb, var(--panel-2) 65%, transparent);
+  border-color: var(--border);
+}
+body.light-mode .hero-card.hero-stats .ico{
+  color:#05344a;
+  background: radial-gradient(circle at 30% 30%, rgba(56,189,248,.55), rgba(6,182,212,.35));
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+body.light-mode .hero-card.hero-stats .txt span{ color: var(--muted); }
+body.light-mode .hero-card.hero-stats .txt b{
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow: none;
+}
+
+/* —— Timeline (neon spine) — soften beams/ripples — */
+body.light-mode .timeline{
+  --beam:  rgba(14,165,233,.75);
+  --beam2: rgba(99,102,241,.75);
+  --halo:  rgba(14,165,233,.28);
+  --halo2: rgba(99,102,241,.22);
+}
+body.light-mode .timeline:before{
+  filter: none;
+  opacity:.9;
+}
+body.light-mode .t-item:before{
+  box-shadow: 0 0 0 5px var(--ring), 0 0 14px var(--halo);
+}
+body.light-mode .t-item:hover:before{
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--ring) 80%, transparent),
+              0 0 20px var(--halo2), 0 0 30px var(--halo2);
+}
+body.light-mode .t-item::after{ opacity:.55; }
+
+/* Links */
+body.light-mode .link{
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text);
+}
+body.light-mode .link:hover{
+  background:#ffffff;
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  box-shadow: 0 0 18px rgba(14,165,233,.18);
+}
+
+/* Footer */
+body.light-mode footer{ color:#64748b; border-top-color:var(--border); }
 
   </style>
 </head>
@@ -484,9 +693,27 @@
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn ghost" style="padding:8px 14px;">🌙</button>
       </nav>
     </div>
   </header>
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // load theme dari localStorage
+    if(localStorage.getItem('theme') === 'light'){
+      body.classList.add('light-mode');
+      btn.textContent = '☀️';
+    }
+
+    btn.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      const isLight = body.classList.contains('light-mode');
+      btn.textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+  </script>
 
   <!-- Hero -->
   <section class="hero container">
